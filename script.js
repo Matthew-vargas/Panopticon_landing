@@ -11,8 +11,61 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 top: targetPosition,
                 behavior: 'smooth'
             });
+
+            // Close mobile menu after clicking a link
+            const navMenu = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            if (navMenu && hamburger) {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
         }
     });
+});
+
+// Hamburger menu toggle
+document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+
+    if (hamburger && navMenu) {
+        // Set initial aria-expanded state
+        hamburger.setAttribute('aria-expanded', 'false');
+        
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            
+            // Get current state
+            const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+            
+            // Toggle state
+            hamburger.setAttribute('aria-expanded', !isExpanded);
+            
+            // Toggle show class on menu
+            if (isExpanded) {
+                navMenu.classList.remove('show');
+            } else {
+                navMenu.classList.add('show');
+            }
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+                hamburger.setAttribute('aria-expanded', 'false');
+                navMenu.classList.remove('show');
+            }
+        });
+
+        // Close menu when clicking a nav link
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.setAttribute('aria-expanded', 'false');
+                navMenu.classList.remove('show');
+            });
+        });
+    }
 });
 
 // Navbar background on scroll

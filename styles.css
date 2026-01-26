@@ -77,10 +77,35 @@ body {
     color: var(--accent-teal);
 }
 
+/* Hamburger Menu (hidden on desktop) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 1001;
+    position: relative;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--white);
+    margin: 3px 0;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+}
+
 /* Hero Section */
 .hero {
     position: relative;
-    min-height: 100vh;
+    min-height: 80vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -268,6 +293,16 @@ body {
     line-height: 1.4;
 }
 
+.services-tagline {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--white);
+    margin-top: 3rem;
+    letter-spacing: 0.5px;
+}
+
 /* Approach Section */
 .approach {
     padding: 5rem 0;
@@ -279,7 +314,16 @@ body {
     font-weight: 700;
     color: var(--primary-blue);
     text-align: center;
-    margin-bottom: 4rem;
+    margin-bottom: 2rem;
+}
+
+.approach-intro {
+    text-align: center;
+    font-size: 1.125rem;
+    color: var(--text-dark);
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    opacity: 0.85;
 }
 
 .approach-grid {
@@ -418,6 +462,14 @@ body {
     box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
 }
 
+.contact-info {
+    text-align: center;
+    font-size: 1.125rem;
+    color: var(--text-light);
+    margin-top: 2rem;
+    opacity: 0.9;
+}
+
 /* Footer */
 .footer {
     background: var(--dark-blue);
@@ -467,22 +519,62 @@ body {
     }
 
     .navbar .container {
-        flex-direction: column;
-        gap: 1rem;
+        flex-direction: row;
+        justify-content: space-between;
     }
 
+    /* Show hamburger menu on mobile */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Hide desktop nav menu and prepare for mobile dropdown from top */
     .nav-menu {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1rem;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 0;
+        background: var(--primary-blue);
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        z-index: 999;
+        list-style: none;
+        overflow: hidden;
+    }
+
+    /* Show menu when active - slides down */
+    .nav-menu.show {
+        max-height: 300px;
+        padding: 1rem 0;
+    }
+
+    .nav-menu li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        list-style: none;
     }
 
     .nav-menu a {
-        font-size: 0.9rem;
+        display: block;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        color: var(--text-light);
+        text-decoration: none;
+    }
+
+    .nav-menu a:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--accent-teal);
     }
 
     .hero {
-        min-height: auto;
+        min-height: 80vh;
         padding: 6rem 0 3rem;
     }
 
@@ -578,6 +670,7 @@ body {
 
     .contact-buttons {
         flex-direction: column;
+        align-items: center;
         gap: 1rem;
     }
 
