@@ -41,13 +41,15 @@ def main():
         except ValueError:
             print(f"Invalid port, using: {port}")
     
+    # Determine host: 0.0.0.0 for Heroku (when PORT env var exists), 127.0.0.1 for local
+    host = "0.0.0.0" if os.environ.get('PORT') else "127.0.0.1"
+    
     try:
-        # Bind to 127.0.0.1 explicitly for better Windows compatibility
-        with socketserver.TCPServer(("127.0.0.1", port), Handler) as httpd:
+        with socketserver.TCPServer((host, port), Handler) as httpd:
             print("\n" + "="*60)
             print("Panopticon Privacy Law - Server")
             print("="*60)
-            print(f"Server running at: http://127.0.0.1:{port}")
+            print(f"Server running at: http://{host}:{port}")
             print(f"Serving files from: {DIRECTORY}")
             print("\nPress Ctrl+C to stop the server")
             print("="*60 + "\n")
